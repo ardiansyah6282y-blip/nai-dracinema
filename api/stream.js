@@ -10,5 +10,5 @@ export default async function handler(req,res){
   res.setHeader('Cache-Control','s-maxage=1800, stale-while-revalidate=3600');
   return res.status(200).json({movieId,totalEps:p.totalEps,releasedEps:p.releasedEps,
    episodes:[{ep:p.episode,chapterName:p.chapterName,qualities:p.qualities,subtitle:p.subtitle}]});
- }catch(e){return res.status(502).json({error:String(e.message||e)})}
+ }catch(e){return res.status(502).json({error:String(e.message||e),debug:e.debug||null})}
 }
