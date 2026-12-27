@@ -81,7 +81,7 @@ export async function fetchPlayback(movieId, episode = 1, { retries = 4 } = {}) 
         .filter(v => v?.url)
         .map(v => ({ quality: Number(v.quality) || null, url: String(v.url) }))
         .sort((a, b) => (b.quality || 0) - (a.quality || 0));
-      if (!qualities.length) throw new Error('playback tanpa videoUrls');
+      if (!qualities.length) { const e=new Error('playback tanpa videoUrls'); e.debug={detailKeys:Object.keys(detail),meta:data.meta,provider:payload.providerCode}; throw e; }
       return {
         movieId,
         episode,
