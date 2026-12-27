@@ -356,9 +356,9 @@ function episodeGrid(i){
 
 // ---------- Player internal ----------
 let cur={item:null,doc:null,ep:1,hls:null};
+const API_BASE='https://nai-dracinema-api.vercel.app';
 async function watch(id,ep=1){
   const i=byId.get(id); if(!i)return;
-  if(!streamFresh(id)){window.open(deepLink(i,ep),'_blank','noopener');return;}
   closeModal();
   cur={item:i,doc:null,ep,hls:null};
   $('#player').classList.add('open');document.body.style.overflow='hidden';
@@ -366,10 +366,9 @@ async function watch(id,ep=1){
   $('#player-status').textContent='Memuat stream…';
   $('#video').poster=i.cover||'';
   try{
-    const r=await fetch('data/streams/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});
-    if(!r.ok)throw new Error('stream '+r.status);
-    cur.doc=await r.json();
-    if(new Date(cur.doc.expiresAt)<=new Date())throw new Error('stream kedaluwarsa');
+    cur.doc={episodes:[],totalEps:i.episodeCount||null,releasedEps:i.episodeCount||null};
+    try{const r=await fetch('data/streams/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});
+     if(r.ok){const d=await r.json();if(new Date(d.expiresAt)>new Date())cur.doc=d;}}catch{}
     renderPlayerEps();
     playEp(ep);
   }catch(e){
@@ -382,9 +381,9 @@ async function watch(id,ep=1){
 }
 function renderPlayerEps(){
   const total=cur.doc.releasedEps||cur.doc.totalEps||cur.doc.episodes.length;
-  $('#player-eps-count').textContent=cur.doc.episodes.length+' dari '+total+' episode siap putar';
-  $('#player-eps').innerHTML=cur.doc.episodes.map(e=>
-    `<button class="${e.ep===cur.ep?'on':''}" onclick="playEp(${e.ep})">${e.ep}</button>`).join('');
+  $('#player-eps-count').textContent=total+' episode — semua bisa diputar';
+  $('#player-eps').innerHTML=Array.from({length:total},(_,n)=>n+1).map(ep=>
+    `<button class="${ep===cur.ep?'on':''}" onclick="playEp(${ep})">${ep}</button>`).join('');
 }
 function loadHlsJs(){
   return new Promise((res,rej)=>{
@@ -415,14 +414,20 @@ function playerFallback(msg){
   $('#player-status').appendChild(a);
 }
 async function playEp(ep){
-  const e=cur.doc?.episodes.find(x=>x.ep===ep);
-  if(!e){playerFallback('Episode '+ep+' belum disiapkan.');return;}
+  let e=cur.doc?.episodes.find(x=>x.ep===ep);
+  if(!e){$('#player-status').textContent='Mengambil stream episode '+ep+'…';
+   try{const r=await fetch(API_BASE+'/api/stream?movieId='+encodeURIComponent(cur.item.movieId)+'&episode='+ep);
+    const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+    cur.doc.totalEps=j.totalEps||cur.doc.totalEps;cur.doc.releasedEps=j.releasedEps||cur.doc.releasedEps;
+    cur.doc.episodes.push(...j.episodes);e=cur.doc.episodes.find(x=>x.ep===ep);
+   }catch(err){playerFallback('Gagal ambil stream: '+err.message);return;}
+   if(!e){playerFallback('Episode '+ep+' tidak tersedia.');return;}}
   cur.ep=ep;
   $('#player-title').textContent=cur.item.title+' — '+(e.chapterName||('Episode '+ep));
   $('#player-status').textContent='';
   $('#player-source').href=deepLink(cur.item,ep);
-  $('#btn-prev').disabled=!cur.doc.episodes.some(x=>x.ep===ep-1);
-  $('#btn-next').disabled=!cur.doc.episodes.some(x=>x.ep===ep+1);
+  $('#btn-prev').disabled=ep<=1;
+  $('#btn-next').disabled=ep>=(cur.doc.releasedEps||cur.doc.totalEps||ep);
   const q=$('#quality');
   q.innerHTML=e.qualities.map((x,n)=>`<option value="${n}">${x.quality?x.quality+'p':'Auto'}</option>`).join('');
   const def=Math.max(0,e.qualities.findIndex(x=>(x.quality||720)<=720));
@@ -450,7 +455,7 @@ function changeQuality(){
 }
 function stepEp(d){playEp(cur.ep+d);}
 $('#video').addEventListener('ended',()=>{
-  if(cur.doc?.episodes.some(x=>x.ep===cur.ep+1))playEp(cur.ep+1);
+  if(cur.ep<(cur.doc?.releasedEps||cur.doc?.totalEps||0))playEp(cur.ep+1);
 });
 $('#video').addEventListener('error',()=>{
   if(cur.item&&$('#video').src)playerFallback('Video gagal diputar (mungkin kedaluwarsa).');
