@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nai Dracinema — Nonton Drama Pendek Sub Indo</title>
+<meta name="description" content="Nonton drama pendek China sub Indo: populer, trending, rilis terbaru, 400+ genre, pencarian.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='.5' stop-color='%23ec4899'/><stop offset='1' stop-color='%23f59e0b'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='72' font-size='62' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>N</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07060e;--card:rgba(255,255,255,.06);--stroke:rgba(255,255,255,.14);--txt:#f5f3ff;--mut:#b8b3d9;--acc:#ec4899;--acc2:#8b5cf6}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(60vw 40vh at 10% -5%,rgba(139,92,246,.45),transparent 60%),
+ radial-gradient(50vw 35vh at 90% 0%,rgba(236,72,153,.35),transparent 60%),
+ radial-gradient(45vw 40vh at 50% 110%,rgba(245,158,11,.22),transparent 60%),#07060e}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(10,8,24,.72);border-bottom:1px solid var(--stroke)}
+.nav{max-width:1400px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 18px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(90deg,#a78bfa,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;white-space:nowrap}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav button{background:none;border:0;color:var(--mut);font-size:15px;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer}
+.nav nav button:hover,.nav nav button.on{color:#fff;background:rgba(255,255,255,.1)}
+.searchbox{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--stroke);border-radius:999px;padding:8px 14px;min-width:min(340px,80vw)}
+.searchbox input{background:none;border:0;outline:0;color:#fff;font-size:15px;width:100%}
+.searchbox input::placeholder{color:var(--mut)}
+main{max-width:1400px;margin:auto;padding:0 18px 60px}
+.hero{position:relative;margin-top:18px;border-radius:26px;overflow:hidden;border:1px solid var(--stroke);min-height:430px;display:flex;align-items:flex-end;background:#151126}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:.85}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,4,14,.96) 8%,rgba(5,4,14,.35) 55%,transparent),linear-gradient(90deg,rgba(5,4,14,.8),transparent 65%)}
+.hero-in{position:relative;z-index:2;padding:34px;max-width:680px}
+.badge{display:inline-block;background:linear-gradient(90deg,var(--acc2),var(--acc));padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:14px 0 10px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero p{color:#e6e2ff;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta-line{color:var(--mut);font-size:14px;margin:12px 0 18px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font-weight:800;font-size:16px;padding:13px 26px;border-radius:14px;color:#fff;background:linear-gradient(90deg,var(--acc2),var(--acc));box-shadow:0 10px 30px rgba(236,72,153,.4);transition:transform .15s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.ghost{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid var(--stroke);box-shadow:none}
+.hero-dots{position:absolute;z-index:3;right:22px;bottom:22px;display:flex;gap:7px}
+.hero-dots button{width:26px;height:5px;border-radius:99px;border:0;background:rgba(255,255,255,.35);cursor:pointer}
+.hero-dots button.on{background:#fff}
+section{margin-top:38px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.sec-head h2{font-size:clamp(20px,3vw,27px);font-weight:850}
+.sec-head span{color:var(--mut);font-size:14px}
+.row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.row .card{flex:0 0 168px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s;backdrop-filter:blur(8px)}
+.card:hover{transform:translateY(-5px) scale(1.02);border-color:rgba(236,72,153,.65)}
+.card .poster{position:relative;aspect-ratio:3/4;background:linear-gradient(140deg,#2a1e5c,#571c46);overflow:hidden}
+.card .poster img{width:100%;height:100%;object-fit:cover;display:block}
+.card .play{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:#fff;opacity:0;background:rgba(5,4,14,.45);transition:opacity .18s;text-shadow:0 4px 24px #000}
+.card:hover .play{opacity:1}
+.card .ep{position:absolute;top:8px;left:8px;background:rgba(5,4,14,.78);border:1px solid var(--stroke);padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.card .fav{position:absolute;top:8px;right:8px;background:rgba(5,4,14,.78);border:1px solid var(--stroke);width:30px;height:30px;border-radius:50%;color:#fff;cursor:pointer;font-size:15px}
+.card .fav.on{color:#fbbf24}
+.card .info{padding:11px 12px 13px}
+.card h3{font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.card .sub{color:var(--mut);font-size:12px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--stroke);color:var(--txt);padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
+.chip:hover,.chip.on{background:linear-gradient(90deg,var(--acc2),var(--acc));border-color:transparent;color:#fff}
+.genre-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.genre-tools input{background:var(--card);border:1px solid var(--stroke);border-radius:999px;padding:10px 16px;color:#fff;outline:0;min-width:min(300px,80vw);font-size:15px}
+.center{text-align:center;margin-top:26px}
+.empty{color:var(--mut);text-align:center;padding:44px 10px;font-size:16px}
+.loading{text-align:center;padding:80px 10px;color:var(--mut);font-size:17px}
+.spin{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--acc);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(3,2,10,.78);backdrop-filter:blur(8px);padding:16px}
+.modal.open{display:grid}
+.sheet{width:min(860px,100%);max-height:92vh;overflow:auto;border-radius:26px;border:1px solid var(--stroke);background:linear-gradient(160deg,rgba(43,30,92,.92),rgba(20,14,40,.96));box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.sheet-top{position:relative}
+.sheet-top img{width:100%;height:340px;object-fit:cover;object-position:center 18%;display:block}
+.sheet-top::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,11,34,1),transparent 65%)}
+.sheet-top h2{position:absolute;z-index:2;left:28px;right:70px;bottom:14px;font-size:clamp(24px,4vw,38px);line-height:1.12}
+.x{position:absolute;z-index:3;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--stroke);background:rgba(5,4,14,.75);color:#fff;font-size:18px;cursor:pointer}
+.sheet-body{padding:8px 28px 30px}
+.sheet-body p{line-height:1.65;color:#e9e5ff}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+footer{border-top:1px solid var(--stroke);color:var(--mut);text-align:center;padding:30px 18px 44px;font-size:14px;line-height:1.7}
+.hidden{display:none!important}
+@media(max-width:640px){.hero{min-height:380px}.hero-in{padding:22px}.row .card{flex-basis:138px}.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:11px}.searchbox{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo" onclick="go('home')">Nai&nbsp;Dracinema</div>
+  <nav>
+    <button data-view="home" class="on" onclick="go('home')">Beranda</button>
+    <button data-view="catalog" onclick="go('catalog')">Katalog</button>
+    <button data-view="genres" onclick="go('genres')">Genre</button>
+    <button data-view="favorites" onclick="go('favorites')">Favorit</button>
+  </nav>
+  <label class="searchbox">🔍 <input id="q" type="search" placeholder="Cari drama… (mis. cinta, CEO, balas dendam)"></label>
+</div></header>
+
+<main>
+  <div id="loading" class="loading"><div class="spin"></div>Memuat katalog drama…</div>
+
+  <div id="view-home" class="hidden">
+    <div class="hero" id="hero"></div>
+    <section><div class="sec-head"><h2>🔥 Populer</h2><span id="pop-count"></span></div><div class="row" id="row-popular"></div></section>
+    <section><div class="sec-head"><h2>📈 Trending</h2></div><div class="row" id="row-trending"></div></section>
+    <section><div class="sec-head"><h2>🆕 Rilis Terbaru</h2><span id="lat-count"></span></div><div class="row" id="row-latest"></div></section>
+    <section><div class="sec-head"><h2>🎭 Genre Pilihan</h2><span>400+ genre tersedia</span></div><div class="chips" id="home-genres"></div></section>
+    <section><div class="sec-head"><h2>⭐ Unggulan</h2></div><div class="grid" id="grid-featured"></div></section>
+  </div>
+
+  <div id="view-list" class="hidden">
+    <section>
+      <div class="sec-head"><h2 id="list-title">Katalog</h2><span id="list-count"></span></div>
+      <div class="grid" id="grid-list"></div>
+      <div class="empty hidden" id="list-empty">Tidak ada drama yang cocok. Coba kata kunci / genre lain.</div>
+      <div class="center"><button class="btn ghost hidden" id="load-more">Muat Lebih Banyak</button></div>
+    </section>
+  </div>
+
+  <div id="view-genres" class="hidden">
+    <section>
+      <div class="sec-head"><h2>🎭 Semua Genre</h2><span id="genre-count"></span></div>
+      <div class="genre-tools"><input id="genre-q" type="search" placeholder="Filter genre…"></div>
+      <div class="chips" id="all-genres"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Nai Dracinema — katalog drama pendek sub Indo dari Dracinema.<br>
+  Scraper oleh <b>Fauzan</b> · <a href="https://whatsapp.com/channel/0029Vb9noMi1dAwBYFjvAx26" target="_blank" rel="noopener">Channel WhatsApp</a> · <span id="updated"></span><br>
+  Tombol Nonton membuka halaman drama di sumber aslinya.
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let DB={home:{featured:[],popular:[],genres:[],cards:[]},popular:{items:[]},trending:{items:[]},latest:{items:[]},genres:{genres:[]},catalog:{items:[]}};
+let byId=new Map(), favs=new Set(JSON.parse(localStorage.getItem('nai-favs')||'[]'));
+let listState={items:[],shown:0,title:''};
+const PAGE=48;
+
+async function loadJSON(name){const r=await fetch('data/'+name,{cache:'no-cache'});if(!r.ok)throw new Error(name+' '+r.status);return r.json();}
+async function init(){
+  try{
+    const [home,popular,trending,latest,genres,catalog,meta]=await Promise.all([
+      loadJSON('home.json'),loadJSON('popular.json'),loadJSON('trending.json'),
+      loadJSON('latest.json'),loadJSON('genres.json'),loadJSON('catalog.json'),
+      loadJSON('meta.json').catch(()=>null)]);
+    DB={home,popular,trending,latest,genres,catalog};
+    catalog.items.forEach(i=>byId.set(i.movieId,i));
+    // perkaya item baris dengan data katalog (sinopsis/genre/episode)
+    const enrich=a=>a.map(i=>({...byId.get(i.movieId),...i,genres:i.genres?.length?i.genres:(byId.get(i.movieId)?.genres||[]),synopsis:i.synopsis||byId.get(i.movieId)?.synopsis,episodeCount:i.episodeCount||byId.get(i.movieId)?.episodeCount}));
+    DB.home.featured=enrich(home.featured);DB.popular.items=enrich(popular.items);
+    DB.trending.items=enrich(trending.items);DB.latest.items=enrich(latest.items);
+    if(meta?.updatedAt)$('#updated').textContent='Data diperbarui '+new Date(meta.updatedAt).toLocaleString('id-ID');
+    renderHome();renderGenres('');
+    $('#loading').classList.add('hidden');$('#view-home').classList.remove('hidden');
+  }catch(e){
+    $('#loading').innerHTML='⚠️ Gagal memuat data ('+esc(e.message)+').<br>Jalankan workflow update-data / <code>npm run update-data</code> dulu.';
+  }
+}
+
+function card(i){
+  const fav=favs.has(i.movieId);
+  return `<article class="card" onclick="openDetail('${esc(i.movieId)}')">
+    <div class="poster">${i.cover?`<img loading="lazy" src="${esc(i.cover)}" alt="${esc(i.title)}" onerror="this.remove()">`:''}
+      ${i.episodeCount?`<span class="ep">${i.episodeCount} Episode</span>`:''}
+      <button class="fav ${fav?'on':''}" title="Favorit" onclick="event.stopPropagation();toggleFav('${esc(i.movieId)}',this)">${fav?'★':'☆'}</button>
+      <div class="play">▶</div></div>
+    <div class="info"><h3>${esc(i.title)}</h3>
+    <div class="sub">${esc((i.genres||[]).slice(0,2).join(' · ')||'Drama Pendek')}</div></div></article>`;
+}
+const cards=a=>a.map(card).join('');
+
+let heroIdx=0,heroTimer=null;
+function renderHero(){
+  const items=DB.home.featured.filter(i=>i.cover).slice(0,6);
+  if(!items.length)return;
+  const i=items[heroIdx%items.length];
+  $('#hero').innerHTML=`<img class="bg" src="${esc(i.cover)}" alt="">
+    <div class="hero-in"><span class="badge">⭐ Unggulan</span><h1>${esc(i.title)}</h1>
+    ${i.synopsis?`<p>${esc(i.synopsis)}</p>`:''}
+    <div class="meta-line">${i.episodeCount?`<span>🎬 ${i.episodeCount} Episode</span>`:''}
+    ${(i.genres||[]).slice(0,3).map(g=>`<span>${esc(g)}</span>`).join('')}</div>
+    <button class="btn" onclick="openDetail('${esc(i.movieId)}')">▶ Nonton Sekarang</button></div>
+    <div class="hero-dots">${items.map((_,n)=>`<button class="${n===heroIdx%items.length?'on':''}" onclick="heroGo(${n})"></button>`).join('')}</div>`;
+}
+function heroGo(n){heroIdx=n;renderHero();restartHero();}
+function restartHero(){clearInterval(heroTimer);heroTimer=setInterval(()=>{heroIdx++;renderHero();},6000);}
+
+function renderHome(){
+  renderHero();restartHero();
+  $('#row-popular').innerHTML=cards(DB.popular.items.slice(0,30));
+  $('#pop-count').textContent=DB.popular.items.length+' drama';
+  $('#row-trending').innerHTML=cards(DB.trending.items);
+  $('#row-latest').innerHTML=cards(DB.latest.items.slice(0,30));
+  $('#lat-count').textContent=DB.latest.items.length+' rilis';
+  $('#grid-featured').innerHTML=cards(DB.home.featured.slice(0,24));
+  const top=(DB.home.genres.length?DB.home.genres:DB.genres.genres.slice(0,17));
+  $('#home-genres').innerHTML=top.map(g=>`<button class="chip" onclick="openGenre('${esc(g.slug)}','${esc(g.name)}')">${esc(g.name)}</button>`).join('')
+    +`<button class="chip" onclick="go('genres')">Semua Genre →</button>`;
+}
+function renderGenres(filter){
+  const f=filter.trim().toLowerCase();
+  const list=DB.genres.genres.filter(g=>!f||g.name.toLowerCase().includes(f)||g.slug.includes(f));
+  $('#genre-count').textContent=list.length+' genre';
+  $('#all-genres').innerHTML=list.map(g=>`<button class="chip" onclick="openGenre('${esc(g.slug)}','${esc(g.name)}')">${esc(g.name)}</button>`).join('')
+    ||'<div class="empty">Genre tidak ditemukan.</div>';
+}
+function show(view){
+  ['home','list','genres'].forEach(v=>$('#view-'+v).classList.toggle('hidden',v!==view));
+  document.querySelectorAll('.nav nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===view||(view==='list'&&b.dataset.view===listState.nav)));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(view){
+  if(view==='home'){show('home');}
+  else if(view==='genres'){show('genres');}
+  else if(view==='catalog'){setList('🎬 Katalog Semua Drama',DB.catalog.items,'catalog');}
+  else if(view==='favorites'){setList('⭐ Favorit Saya',DB.catalog.items.filter(i=>favs.has(i.movieId)),'favorites');}
+}
+function setList(title,items,nav){
+  listState={items,shown:0,title,nav};
+  $('#list-title').textContent=title;
+  $('#list-count').textContent=items.length.toLocaleString('id-ID')+' drama';
+  $('#grid-list').innerHTML='';
+  $('#list-empty').classList.toggle('hidden',items.length>0);
+  more();show('list');
+}
+function more(){
+  const next=listState.items.slice(listState.shown,listState.shown+PAGE);
+  $('#grid-list').insertAdjacentHTML('beforeend',cards(next));
+  listState.shown+=next.length;
+  $('#load-more').classList.toggle('hidden',listState.shown>=listState.items.length);
+}
+$('#load-more').onclick=more;
+
+function openGenre(slug,name){
+  const items=DB.catalog.items.filter(i=>(i.genres||[]).some(g=>slugify(g)===slug));
+  setList('🎭 Genre: '+name,items,'genres');
+}
+let searchTimer;
+$('#q').addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{
+    const q=e.target.value.trim().toLowerCase();
+    if(q.length<2){if(q.length===0)go('home');return;}
+    const items=DB.catalog.items.filter(i=>
+      i.title.toLowerCase().includes(q)||
+      (i.synopsis||'').toLowerCase().includes(q)||
+      (i.genres||[]).some(g=>g.toLowerCase().includes(q)));
+    setList('🔍 Hasil: “'+e.target.value.trim()+'”',items,'catalog');
+  },280);
+});
+$('#genre-q').addEventListener('input',e=>renderGenres(e.target.value));
+
+function toggleFav(id,btn){
+  favs.has(id)?favs.delete(id):favs.add(id);
+  localStorage.setItem('nai-favs',JSON.stringify([...favs]));
+  if(btn){btn.classList.toggle('on',favs.has(id));btn.textContent=favs.has(id)?'★':'☆';}
+}
+function openDetail(id){
+  const i=byId.get(id)||[...DB.home.featured,...DB.popular.items,...DB.trending.items,...DB.latest.items].find(x=>x.movieId===id);
+  if(!i)return;
+  const fav=favs.has(id);
+  $('#sheet').innerHTML=`
+    <div class="sheet-top">${i.cover?`<img src="${esc(i.cover)}" alt="">`:''}
+      <button class="x" onclick="closeModal()">✕</button><h2>${esc(i.title)}</h2></div>
+    <div class="sheet-body">
+      <div class="meta-line">${i.episodeCount?`<span>🎬 ${i.episodeCount} Episode</span>`:''}
+      ${i.publishedAt?`<span>🗓️ ${new Date(i.publishedAt).toLocaleDateString('id-ID')}</span>`:''}
+      <span>Sub Indo</span></div>
+      <p>${esc(i.synopsis||'Sinopsis belum tersedia untuk drama ini.')}</p>
+      ${(i.genres||[]).length?`<div class="chips" style="margin-top:16px">${i.genres.map(g=>`<button class="chip" onclick="closeModal();openGenre('${slugify(g)}','${esc(g)}')">${esc(g)}</button>`).join('')}</div>`:''}
+      <div class="actions">
+        <a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">▶ Nonton di Dracinema</a>
+        <button class="btn ghost" onclick="toggleFav('${esc(id)}');openDetail('${esc(id)}')">${fav?'★ Favorit':'☆ Tambah Favorit'}</button>
+        <button class="btn ghost" onclick="navigator.clipboard?.writeText('${esc(i.url)}');this.textContent='✓ Link Tersalin'">⧉ Salin Link</button>
+      </div>
+      <p style="color:var(--mut);font-size:13.5px">Streaming diputar di situs sumber (Dracinema) — katalog & pencarian di sini diperbarui otomatis berkala.</p>
+    </div>`;
+  $('#modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){$('#modal').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+init();
+</script>
+</body>
+</html>
