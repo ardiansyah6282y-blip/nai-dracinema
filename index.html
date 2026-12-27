@@ -79,6 +79,18 @@ section{margin-top:38px}
 .sheet-body{padding:8px 28px 30px}
 .sheet-body p{line-height:1.65;color:#e9e5ff}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:14px;max-height:230px;overflow:auto;padding-right:4px}
+.eps button{background:var(--card);border:1px solid var(--stroke);color:var(--txt);border-radius:12px;padding:10px 0;font-weight:700;cursor:pointer;font-size:14px}
+.eps button:hover{border-color:rgba(236,72,153,.7)}
+.eps button.on{background:linear-gradient(90deg,var(--acc2),var(--acc));border-color:transparent;color:#fff}
+.eps button.watched{opacity:.55}
+.player{position:fixed;inset:0;z-index:90;display:none;background:rgba(3,2,10,.94);backdrop-filter:blur(10px);overflow:auto}
+.player.open{display:block}
+.player-in{max-width:980px;margin:auto;padding:18px}
+.player video{width:100%;max-height:72vh;background:#000;border-radius:20px;border:1px solid var(--stroke)}
+.player-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.player-bar select{background:#1b1536;color:#fff;border:1px solid var(--stroke);border-radius:12px;padding:11px 14px;font-weight:700}
+.player h2{font-size:clamp(20px,3.4vw,30px);margin-top:6px}
 footer{border-top:1px solid var(--stroke);color:var(--mut);text-align:center;padding:30px 18px 44px;font-size:14px;line-height:1.7}
 .hidden{display:none!important}
 @media(max-width:640px){.hero{min-height:380px}.hero-in{padding:22px}.row .card{flex-basis:138px}.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:11px}.searchbox{margin-left:0;width:100%}}
@@ -101,6 +113,7 @@ footer{border-top:1px solid var(--stroke);color:var(--mut);text-align:center;pad
 
   <div id="view-home" class="hidden">
     <div class="hero" id="hero"></div>
+    <section id="sec-history" class="hidden"><div class="sec-head"><h2>▶️ Lanjut Nonton</h2></div><div class="row" id="row-history"></div></section>
     <section><div class="sec-head"><h2>🔥 Populer</h2><span id="pop-count"></span></div><div class="row" id="row-popular"></div></section>
     <section><div class="sec-head"><h2>📈 Trending</h2></div><div class="row" id="row-trending"></div></section>
     <section><div class="sec-head"><h2>🆕 Rilis Terbaru</h2><span id="lat-count"></span></div><div class="row" id="row-latest"></div></section>
@@ -129,11 +142,31 @@ footer{border-top:1px solid var(--stroke);color:var(--mut);text-align:center;pad
 <footer>
   Nai Dracinema — katalog drama pendek sub Indo dari Dracinema.<br>
   Scraper oleh <b>Fauzan</b> · <a href="https://whatsapp.com/channel/0029Vb9noMi1dAwBYFjvAx26" target="_blank" rel="noopener">Channel WhatsApp</a> · <span id="updated"></span><br>
-  Tombol Nonton membuka halaman drama di sumber aslinya.
+  Drama teratas bisa diputar langsung di sini; sisanya membuka halaman episode di sumber aslinya.
 </footer>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="player" id="player">
+  <div class="player-in">
+    <div class="player-bar" style="justify-content:space-between">
+      <button class="btn ghost" onclick="closePlayer()">← Kembali</button>
+      <span id="player-status" style="color:var(--mut);font-size:14px"></span>
+    </div>
+    <video id="video" controls playsinline poster=""></video>
+    <h2 id="player-title"></h2>
+    <div class="player-bar">
+      <button class="btn ghost" id="btn-prev" onclick="stepEp(-1)">⏮ Episode Sebelumnya</button>
+      <button class="btn" id="btn-next" onclick="stepEp(1)">Episode Berikutnya ⏭</button>
+      <label style="color:var(--mut);font-weight:700">Kualitas
+        <select id="quality" onchange="changeQuality()"></select></label>
+      <a class="btn ghost" id="player-source" target="_blank" rel="noopener">Buka di Dracinema ↗</a>
+    </div>
+    <div class="sec-head"><h2 style="font-size:20px">Pilih Episode</h2><span id="player-eps-count"></span></div>
+    <div class="eps" id="player-eps" style="max-height:none"></div>
+  </div>
 </div>
 
 <script>
@@ -143,6 +176,12 @@ const slugify=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-
 let DB={home:{featured:[],popular:[],genres:[],cards:[]},popular:{items:[]},trending:{items:[]},latest:{items:[]},genres:{genres:[]},catalog:{items:[]}};
 let byId=new Map(), favs=new Set(JSON.parse(localStorage.getItem('nai-favs')||'[]'));
 let listState={items:[],shown:0,title:''};
+let STREAMS={items:{}};
+let history=JSON.parse(localStorage.getItem('nai-history')||'{}');
+const saveHistory=()=>localStorage.setItem('nai-history',JSON.stringify(history));
+const playSlug=i=>{try{return new URL(i.url).pathname.split('/').filter(Boolean).pop();}catch{return slugify(i.title)+'-'+i.movieId;}};
+const deepLink=(i,ep)=>'https://www.dracinema.com/play/'+playSlug(i)+'/'+ep;
+const streamFresh=id=>{const s=STREAMS.items[id];return s&&new Date(s.expiresAt)>new Date();};
 const PAGE=48;
 
 async function loadJSON(name){const r=await fetch('data/'+name,{cache:'no-cache'});if(!r.ok)throw new Error(name+' '+r.status);return r.json();}
@@ -152,6 +191,7 @@ async function init(){
       loadJSON('home.json'),loadJSON('popular.json'),loadJSON('trending.json'),
       loadJSON('latest.json'),loadJSON('genres.json'),loadJSON('catalog.json'),
       loadJSON('meta.json').catch(()=>null)]);
+    STREAMS=await loadJSON('streams-index.json').catch(()=>({items:{}}));
     DB={home,popular,trending,latest,genres,catalog};
     catalog.items.forEach(i=>byId.set(i.movieId,i));
     // perkaya item baris dengan data katalog (sinopsis/genre/episode)
@@ -194,8 +234,17 @@ function renderHero(){
 function heroGo(n){heroIdx=n;renderHero();restartHero();}
 function restartHero(){clearInterval(heroTimer);heroTimer=setInterval(()=>{heroIdx++;renderHero();},6000);}
 
+function renderHistory(){
+  const items=Object.values(history).sort((a,b)=>b.updatedAt-a.updatedAt)
+    .map(h=>byId.get(h.movieId)).filter(Boolean).slice(0,20);
+  $('#sec-history').classList.toggle('hidden',!items.length);
+  $('#row-history').innerHTML=items.map(i=>{
+    const h=history[i.movieId];
+    return card(i).replace('</article>',`<div class="sub" style="padding:0 12px 12px">▶ Lanjut Episode ${h.ep}</div></article>`);
+  }).join('');
+}
 function renderHome(){
-  renderHero();restartHero();
+  renderHero();restartHero();renderHistory();
   $('#row-popular').innerHTML=cards(DB.popular.items.slice(0,30));
   $('#pop-count').textContent=DB.popular.items.length+' drama';
   $('#row-trending').innerHTML=cards(DB.trending.items);
@@ -278,17 +327,139 @@ function openDetail(id){
       <p>${esc(i.synopsis||'Sinopsis belum tersedia untuk drama ini.')}</p>
       ${(i.genres||[]).length?`<div class="chips" style="margin-top:16px">${i.genres.map(g=>`<button class="chip" onclick="closeModal();openGenre('${slugify(g)}','${esc(g)}')">${esc(g)}</button>`).join('')}</div>`:''}
       <div class="actions">
-        <a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">▶ Nonton di Dracinema</a>
+        <button class="btn" onclick="watch('${esc(id)}',${history[id]?.ep||1})">▶ ${history[id]?'Lanjut Episode '+history[id].ep:'Nonton Sekarang'}</button>
         <button class="btn ghost" onclick="toggleFav('${esc(id)}');openDetail('${esc(id)}')">${fav?'★ Favorit':'☆ Tambah Favorit'}</button>
         <button class="btn ghost" onclick="navigator.clipboard?.writeText('${esc(i.url)}');this.textContent='✓ Link Tersalin'">⧉ Salin Link</button>
       </div>
-      <p style="color:var(--mut);font-size:13.5px">Streaming diputar di situs sumber (Dracinema) — katalog & pencarian di sini diperbarui otomatis berkala.</p>
+      ${episodeGrid(i)}
+      <p style="color:var(--mut);font-size:13.5px;margin-top:14px">${streamFresh(id)
+        ?'▶ Drama ini bisa diputar langsung di website ini (stream diperbarui otomatis tiap 2 jam).'
+        :'Episode dibuka di situs sumber (Dracinema) — player internal hanya untuk drama teratas yang stream-nya sudah disiapkan.'}</p>
     </div>`;
   $('#modal').classList.add('open');
   document.body.style.overflow='hidden';
 }
 function closeModal(){$('#modal').classList.remove('open');document.body.style.overflow='';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closePlayer();}});
+
+function totalEps(i){
+  return STREAMS.items[i.movieId]?.releasedEps||STREAMS.items[i.movieId]?.totalEps||i.episodeCount||0;
+}
+function episodeGrid(i){
+  const total=totalEps(i);
+  if(!total)return '';
+  const cur=history[i.movieId]?.ep||0;
+  return `<div class="sec-head" style="margin-top:22px"><h2 style="font-size:19px">Pilih Episode</h2><span>1–${total}</span></div>
+    <div class="eps">${Array.from({length:total},(_,n)=>n+1).map(ep=>
+      `<button class="${ep===cur?'on':ep<cur?'watched':''}" onclick="watch('${esc(i.movieId)}',${ep})">${ep}</button>`).join('')}</div>`;
+}
+
+// ---------- Player internal ----------
+let cur={item:null,doc:null,ep:1,hls:null};
+async function watch(id,ep=1){
+  const i=byId.get(id); if(!i)return;
+  if(!streamFresh(id)){window.open(deepLink(i,ep),'_blank','noopener');return;}
+  closeModal();
+  cur={item:i,doc:null,ep,hls:null};
+  $('#player').classList.add('open');document.body.style.overflow='hidden';
+  $('#player-title').textContent=i.title+' — Episode '+ep;
+  $('#player-status').textContent='Memuat stream…';
+  $('#video').poster=i.cover||'';
+  try{
+    const r=await fetch('data/streams/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});
+    if(!r.ok)throw new Error('stream '+r.status);
+    cur.doc=await r.json();
+    if(new Date(cur.doc.expiresAt)<=new Date())throw new Error('stream kedaluwarsa');
+    renderPlayerEps();
+    playEp(ep);
+  }catch(e){
+    $('#player-status').innerHTML='Stream internal belum tersedia ('+esc(e.message)+'). ';
+    const a=document.createElement('a');a.href=deepLink(i,ep);a.target='_blank';a.rel='noopener';
+    a.textContent='Nonton Episode '+ep+' di Dracinema ↗';a.style.color='#f9a8d4';a.style.fontWeight='800';
+    $('#player-status').appendChild(a);
+    $('#player-source').href=deepLink(i,ep);
+  }
+}
+function renderPlayerEps(){
+  const total=cur.doc.releasedEps||cur.doc.totalEps||cur.doc.episodes.length;
+  $('#player-eps-count').textContent=cur.doc.episodes.length+' dari '+total+' episode siap putar';
+  $('#player-eps').innerHTML=cur.doc.episodes.map(e=>
+    `<button class="${e.ep===cur.ep?'on':''}" onclick="playEp(${e.ep})">${e.ep}</button>`).join('');
+}
+function loadHlsJs(){
+  return new Promise((res,rej)=>{
+    if(window.Hls)return res();
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+    s.onload=res;s.onerror=rej;document.head.appendChild(s);
+  });
+}
+async function setSource(url){
+  const v=$('#video');
+  if(cur.hls){cur.hls.destroy();cur.hls=null;}
+  v.removeAttribute('src');v.load();
+  if(/\.m3u8(\?|$)/i.test(url)&&!v.canPlayType('application/vnd.apple.mpegurl')){
+    await loadHlsJs();
+    if(window.Hls?.isSupported()){
+      cur.hls=new Hls();cur.hls.loadSource(url);cur.hls.attachMedia(v);
+      cur.hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)playerFallback('Stream HLS gagal dimuat di browser ini.');});
+      return;
+    }
+  }
+  v.src=url;
+}
+function playerFallback(msg){
+  $('#player-status').innerHTML=esc(msg)+' ';
+  const a=document.createElement('a');a.href=deepLink(cur.item,cur.ep);a.target='_blank';a.rel='noopener';
+  a.textContent='Nonton di Dracinema ↗';a.style.color='#f9a8d4';a.style.fontWeight='800';
+  $('#player-status').appendChild(a);
+}
+async function playEp(ep){
+  const e=cur.doc?.episodes.find(x=>x.ep===ep);
+  if(!e){playerFallback('Episode '+ep+' belum disiapkan.');return;}
+  cur.ep=ep;
+  $('#player-title').textContent=cur.item.title+' — '+(e.chapterName||('Episode '+ep));
+  $('#player-status').textContent='';
+  $('#player-source').href=deepLink(cur.item,ep);
+  $('#btn-prev').disabled=!cur.doc.episodes.some(x=>x.ep===ep-1);
+  $('#btn-next').disabled=!cur.doc.episodes.some(x=>x.ep===ep+1);
+  const q=$('#quality');
+  q.innerHTML=e.qualities.map((x,n)=>`<option value="${n}">${x.quality?x.quality+'p':'Auto'}</option>`).join('');
+  const def=Math.max(0,e.qualities.findIndex(x=>(x.quality||720)<=720));
+  q.value=String(def);
+  renderPlayerEps();
+  const v=$('#video');
+  v.querySelectorAll('track').forEach(t=>t.remove());
+  if(e.subtitle){
+    const track=document.createElement('track');
+    track.kind='subtitles';track.label='Indonesia';track.srclang='id';track.default=true;
+    track.src=URL.createObjectURL(new Blob([e.subtitle],{type:'text/vtt'}));
+    v.appendChild(track);
+  }
+  history[cur.item.movieId]={movieId:cur.item.movieId,ep,updatedAt:Date.now()};
+  saveHistory();renderHistory();
+  try{await setSource(e.qualities[def].url);await v.play().catch(()=>{});}
+  catch(err){playerFallback('Gagal memuat stream.');}
+}
+function changeQuality(){
+  const e=cur.doc?.episodes.find(x=>x.ep===cur.ep);if(!e)return;
+  const v=$('#video'),t=v.currentTime,wasPlaying=!v.paused;
+  setSource(e.qualities[Number($('#quality').value)].url).then(()=>{
+    v.currentTime=t;if(wasPlaying)v.play().catch(()=>{});
+  });
+}
+function stepEp(d){playEp(cur.ep+d);}
+$('#video').addEventListener('ended',()=>{
+  if(cur.doc?.episodes.some(x=>x.ep===cur.ep+1))playEp(cur.ep+1);
+});
+$('#video').addEventListener('error',()=>{
+  if(cur.item&&$('#video').src)playerFallback('Video gagal diputar (mungkin kedaluwarsa).');
+},true);
+function closePlayer(){
+  const v=$('#video');v.pause();
+  if(cur.hls){cur.hls.destroy();cur.hls=null;}
+  $('#player').classList.remove('open');document.body.style.overflow='';
+}
 init();
 </script>
 </body>

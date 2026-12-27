@@ -24,8 +24,22 @@ butuh API key), jadi datanya diambil **server-side** secara berkala:
 5. GitHub Actions `deploy-pages.yml` — deploy otomatis ke GitHub Pages
    setiap push ke `main` (termasuk commit data dari workflow update).
 
-> Streaming tidak diputar di website ini: scraper tidak menyediakan endpoint
-> stream, jadi tombol Nonton membuka halaman drama di dracinema.com.
+## Player internal
+
+Player resmi Dracinema memakai `POST /api/playback {movieKey, episode}`
+(header `X-API-Key` sama dengan scraper) yang mengembalikan token JWT berisi
+`data.detail.videoUrls` (MP4/HLS per kualitas), `data.meta.totalEps`, dan
+subtitle WebVTT untuk sebagian provider. Endpoint itu menolak Origin selain
+dracinema.com, jadi browser di GitHub Pages tidak bisa memanggilnya langsung.
+
+Solusinya: `scripts/playback.mjs` + `scripts/update-streams.mjs` mem-prefetch
+stream **30 drama teratas** (populer + trending + terbaru, semua episode) ke
+`data/streams/<movieId>.json` lewat GitHub Actions tiap **2 jam** — URL stream
+bertanda tangan kedaluwarsa terpendek ±4 jam. Website memutarnya di player
+internal (MP4 langsung, HLS via hls.js, pilihan kualitas, grid episode,
+prev/next, auto-next, subtitle, riwayat Lanjut Nonton). Drama di luar
+cakupan / stream kedaluwarsa otomatis fallback ke deep-link episode
+`https://www.dracinema.com/play/<slug>-<movieId>/<episode>`.
 
 ## Deploy ke GitHub Pages
 

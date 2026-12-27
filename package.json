@@ -6,6 +6,7 @@
   "description": "Website nonton drama pendek dari scraper Dracinema (Fauzan)",
   "scripts": {
     "update-data": "node scripts/update-data.mjs",
+    "update-streams": "node scripts/update-streams.mjs",
     "test-scraper": "node scripts/test-scraper.mjs"
   },
   "dependencies": {
